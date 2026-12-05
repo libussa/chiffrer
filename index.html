@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chiffrer ou crypter ? On dit chiffrer.</title>
+<meta name="description" content="Chiffrer ou crypter ? En français, on dit chiffrer, chiffrement et déchiffrer. « Crypter » ne correspond à aucune opération. L'explication en quatre cases.">
+<link rel="canonical" href="https://onditchiffrer.fr/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="On dit chiffrer">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://onditchiffrer.fr/">
+<meta property="og:title" content="On dit chiffrer. Pas crypter.">
+<meta property="og:description" content="Pas crypter. Pas encrypter. Chiffrer.">
+<meta property="og:image" content="https://onditchiffrer.fr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ON DIT CHIFFRER., en noir sur fond jaune">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffd400">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Chiffrer ou crypter ? On dit chiffrer.",
+  "description": "En français, on dit chiffrer, chiffrement et déchiffrer. « Crypter » ne correspond à aucune opération.",
+  "url": "https://onditchiffrer.fr/",
+  "inLanguage": "fr"
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --y: #ffd400;
+    --k: #111111;
+    --pad: clamp(20px, 5vw, 64px);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--k); }
+  body {
+    margin: 0;
+    font: 400 clamp(17px, 1.6vw, 20px)/1.45 "Archivo", "Helvetica Neue", Arial, sans-serif;
+    color: var(--k);
+    background: var(--y);
+  }
+  .big {
+    font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+    font-weight: 400; text-transform: uppercase;
+    line-height: .86; letter-spacing: -.01em;
+    margin: 0;
+  }
+  section { padding: var(--pad); }
+  .noir { background: var(--k); color: var(--y); }
+  .noir a { color: var(--y); }
+  p { max-width: 38em; margin: 0 0 1em; }
+  b, strong { font-weight: 900; }
+
+  /* barre de censure */
+  .x {
+    background: var(--k); color: transparent;
+    padding: 0 .15em; user-select: none;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
+  .noir .x { background: var(--y); }
+
+  /* --- HERO */
+  .hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+  .hero .kicker { font: 900 clamp(18px, 2.2vw, 28px)/1 "Archivo", sans-serif; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 .6em; }
+  .hero h1 { font-size: clamp(88px, 21vw, 340px); }
+  .hero .sous { font: 900 clamp(22px, 3.4vw, 44px)/1.1 "Archivo", sans-serif; text-transform: uppercase; margin: 0; }
+  .hero .sous s { text-decoration-thickness: .14em; }
+
+  /* --- rubalise */
+  .tape {
+    background: repeating-linear-gradient(-45deg, var(--y) 0 28px, var(--k) 28px 56px);
+    padding: 14px 0; overflow: hidden;
+  }
+  .tape .piste {
+    display: flex; width: max-content;
+    background: var(--k); color: var(--y);
+    font: 400 28px/1.3 "Anton", Impact, sans-serif; letter-spacing: .06em;
+    animation: defile 22s linear infinite;
+  }
+  .tape .piste span { padding: 0 .6em; white-space: nowrap; }
+  @keyframes defile { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .tape .piste { animation: none; } }
+
+  /* --- grille */
+  .grille { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: var(--y); border: 3px solid var(--y); margin-top: 32px; }
+  .grille > div { background: var(--k); padding: clamp(16px, 3vw, 36px); min-height: 200px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+  .grille .mot { font-size: clamp(36px, 6.5vw, 96px); overflow-wrap: anywhere; }
+  .grille .def { font-size: 16px; max-width: 26em; margin: 0; }
+  .grille .etiq { font-weight: 900; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+  .grille .mort { background: var(--y); color: var(--k); }
+  .grille .mort .mot .x { background: var(--k); }
+  h2.big { font-size: clamp(48px, 9vw, 140px); margin-bottom: 24px; }
+
+  pre {
+    font: 15px/1.6 ui-monospace, "DejaVu Sans Mono", monospace;
+    background: var(--k); color: var(--y);
+    padding: 20px 24px; margin: 24px 0; overflow-x: auto;
+    border-left: 12px solid var(--k); box-shadow: 10px 10px 0 rgba(0,0,0,.25);
+  }
+  pre .c { opacity: .55; }
+
+
+  ol.tol { list-style: none; padding: 0; margin: 0; counter-reset: t; border-top: 3px solid var(--k); }
+  ol.tol li { counter-increment: t; display: grid; grid-template-columns: 72px 1fr; gap: 16px; padding: 18px 0; border-bottom: 3px solid var(--k); }
+  ol.tol li::before { content: counter(t, decimal-leading-zero); font: 400 44px/1 "Anton", Impact, sans-serif; }
+  ol.tol .verdict { font-weight: 900; text-transform: uppercase; }
+
+  ul.refs { list-style: none; padding: 0; margin: 0; border-top: 3px solid var(--k); }
+  ul.refs li { border-bottom: 3px solid var(--k); }
+  ul.refs a { display: block; padding: 16px 0; color: var(--k); text-decoration: none; font-weight: 700; }
+  ul.refs a:hover { background: var(--k); color: var(--y); padding-left: 12px; }
+
+  footer { padding: 28px var(--pad); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 640px) {
+    .grille { grid-template-columns: 1fr; }
+    .grille > div { min-height: 0; }
+    ol.tol li { grid-template-columns: 52px 1fr; }
+    ol.tol li::before { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div>
+    <p class="kicker">Chiffrer ou crypter ?</p>
+    <h1 class="big">On dit<br>chiffrer.</h1>
+  </div>
+  <p class="sous">Pas <s>crypter</s>. Pas <s>encrypter</s>.<br>Chiffrer. C'est tout.</p>
+</section>
+
+<div class="tape" aria-hidden="true"><div class="piste" id="piste"></div></div>
+
+<section class="noir">
+  <h2 class="big">Quatre cases.<br>Trois mots.</h2>
+  <div class="grille">
+    <div>
+      <span class="etiq">Avec la clé · je cache</span>
+      <p class="big mot">Chiffrer</p>
+      <p class="def">Transformer un message avec une clé pour que seuls ceux qui l'ont puissent le lire.</p>
+    </div>
+    <div>
+      <span class="etiq">Avec la clé · je révèle</span>
+      <p class="big mot">Déchiffrer</p>
+      <p class="def">L'inverse, avec la clé. Le cas normal. Celui où tout va bien.</p>
+    </div>
+    <div class="mort">
+      <span class="etiq">Sans la clé · je cache</span>
+      <p class="big mot"><span class="x">Crypter</span></p>
+      <p class="def"><b>Case vide.</b> Aucune opération ne correspond à ce mot.</p>
+    </div>
+    <div>
+      <span class="etiq">Sans la clé · je révèle</span>
+      <p class="big mot">Décrypter</p>
+      <p class="def">Casser le chiffrement sans avoir la clé. Ça s'appelle une attaque.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="big">Démonstration<br>par l'absurde.</h2>
+  <p><b>Décrypter</b>, c'est lire un message chiffré <b>sans la clé</b>. Donc <b>crypter</b>, par symétrie, ce serait produire un message chiffré <b>sans clé</b>. Un truc que personne ne pourra jamais relire.</p>
+  <p>Bonne nouvelle : c'est faisable. Procédure complète :</p>
+<pre><span class="c"># crypter.sh v1.0, stable, testé en prod</span>
+head -c "$(stat -c%s rapport.docx)" /dev/urandom &gt; rapport.docx
+<span class="c"># Bravo, ton fichier est crypté.</span>
+<span class="c"># Plus personne ne le lira jamais. Même pas toi.</span></pre>
+  <p>Il existe d'ailleurs un terme technique pour ça : <b>perdre ses données</b>.</p>
+</section>
+
+
+
+<section>
+  <h2 class="big">Tolérances.</h2>
+  <ol class="tol">
+    <li><div><b>Cryptographie, cryptologie, cryptanalyse.</b> Vrais mots, vraie science. <span class="verdict">Accordé.</span></div></li>
+    <li><div><b>« Crypté »</b> pour Canal+ un samedi soir de 1995. Patrimoine culturel. Et encore, c'était <i>brouillé</i>. <span class="verdict">Toléré.</span></div></li>
+    <li><div><b>Cryptomonnaie.</b> On n'en parle pas.</div></li>
+    <li><div><b>« Encrypter ».</b> Anglicisme <i>et</i> faute. Tu cumules. <span class="verdict">Refusé, deux fois.</span></div></li>
+  </ol>
+</section>
+
+
+<div class="tape" aria-hidden="true"><div class="piste piste2"></div></div>
+
+
+<section>
+  <h2 class="big">Sources.</h2>
+  <ul class="refs">
+    <li><a href="https://cyber.gouv.fr/le-cyberdico">ANSSI · Le Cyberdico</a></li>
+    <li><a href="https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8375462/chiffrer">OQLF · Grand dictionnaire terminologique, « chiffrer »</a></li>
+    <li><a href="https://next.ink/120490/edito-crypter-chiffrer-le-defi-de-la-vulgarisation/">Next · Crypter, chiffrer : le défi de la vulgarisation</a></li>
+    <li><a href="https://www.bortzmeyer.org/cryptage-n-existe-pas.pdf">Stéphane Bortzmeyer · « Cryptage » n'existe pas</a></li>
+  </ul>
+</section>
+
+<footer class="noir">
+  <span>Aucun fichier n'a été crypté pendant la fabrication de cette page. Plusieurs ont été chiffrés.</span>
+  <a href="https://github.com/libussa/chiffrer">Code source, en clair</a>
+</footer>
+
+<script>
+(() => {
+  // --- rubalise (contenu doublé pour une boucle sans couture)
+  function remplir(piste, mots) {
+    const serie = [];
+    for (let i = 0; i < 8; i++) serie.push(...mots);
+    for (const m of serie.concat(serie)) {
+      const s = document.createElement("span"); s.textContent = m; piste.append(s);
+    }
+  }
+  remplir(document.getElementById("piste"), ["On dit chiffrer", "■"]);
+  remplir(document.querySelector(".piste2"), ["Pas crypter", "■", "Pas encrypter", "■", "Chiffrer", "■"]);
+})();
+</script>
+</body>
+</html>
