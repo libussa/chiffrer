@@ -72,6 +72,8 @@
   .hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
   .hero .kicker { font: 900 clamp(18px, 2.2vw, 28px)/1 "Archivo", sans-serif; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 .6em; }
   .hero h1 { font-size: clamp(88px, 21vw, 340px); }
+  /* colonnes alignées entre les deux lignes (largeurs mesurées sur Anton) */
+  .hero h1 .c { display: inline-block; text-align: center; letter-spacing: 0; }
   .hero .sous { font: 900 clamp(22px, 3.4vw, 44px)/1.1 "Archivo", sans-serif; text-transform: uppercase; margin: 0; }
   .hero .sous s { text-decoration-thickness: .14em; }
 
@@ -134,7 +136,7 @@
 <section class="hero">
   <div>
     <p class="kicker">Chiffrer ou crypter ?</p>
-    <h1 class="big">On dit<br>chiffrer.</h1>
+    <h1 class="big"><span class="c" style="width:0.48em">O</span><span class="c" style="width:0.495em">n</span> dit<br><span class="c" style="width:0.48em">c</span><span class="c" style="width:0.495em">h</span>iffrer.</h1>
   </div>
   <p class="sous">Pas <s>crypter</s>. Pas <s>encrypter</s>.<br>Chiffrer. C'est tout.</p>
 </section>
