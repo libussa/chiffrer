@@ -8,3 +8,23 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "DENY"
     Content-Security-Policy = "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; img-src 'self' data:"
+
+# Une seule adresse publique : www et le sous-domaine Netlify renvoient
+# vers le domaine principal (servi derrière le proxy Cloudflare).
+[[redirects]]
+  from = "https://www.onditchiffrer.fr/*"
+  to = "https://onditchiffrer.fr/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.onditchiffrer.fr/*"
+  to = "https://onditchiffrer.fr/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://chiffrer.netlify.app/*"
+  to = "https://onditchiffrer.fr/:splat"
+  status = 301
+  force = true
